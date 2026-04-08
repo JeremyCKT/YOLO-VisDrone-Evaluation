@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# 訓練產生的大型文件
+runs/
+weights/*.pt
+*.weights
+*.pth
+*.ckpt
+
+# 數據集（通常太大，不上傳）
+data/VisDrone/
+data/UAVDT/
+*.jpg
+*.png
+*.jpeg
+
+# 日誌文件
+*.log
+logs/
+tensorboard/
+
+# 臨時文件
+*.tmp
+*.swp
+*.swo
+*~
+
+# IDE 配置
+.vscode/
+.idea/
+*.code-workspace
+
+# 作業系統
+.DS_Store
+Thumbs.db
+
+# 實驗結果（選擇性上傳）
+results/*.csv
+results/*.png
+results/*.pdf
+
+# 保留結構但不上傳內容
+!results/.gitkeep
+!weights/.gitkeep

@@ -1,0 +1,58 @@
+# YOLO-HyperVision YOLOv5 configuration
+# Modified from YOLOv5 config with NextViT backbone and additional modules
+
+# Parameters
+nc: 10  # number of classes (VisDrone: 10 classes)
+depth_multiple: 1.0  # model depth multiple
+width_multiple: 1.0  # layer channel multiple
+
+anchors:
+  - [10,13, 16,30, 33,23]  # P3/8
+  - [30,61, 62,45, 59,119]  # P4/16
+  - [116,90, 156,198, 373,326]  # P5/32
+
+# NextViT backbone
+backbone:
+  # [from, number, module, args]
+  [[-1, 1, Conv, [32, 3, 2, 1]],  # 0-P1/2
+   [-1, 1, NextViTStage, [32, 64, 2, 2, 0.5, 1]],  # 1-P2/4
+   [-1, 1, NextViTStage, [64, 128, 2, 2, 0.5, 2]],  # 2-P3/8
+   [-1, 1, NextViTStage, [128, 256, 4, 2, 0.5, 4]],  # 3-P4/16
+   [-1, 1, NextViTStage, [256, 512, 2, 2, 0.5, 8]],  # 4-P5/32
+  ]
+
+# YOLO-HV Neck
+neck:
+  [[-1, 1, C3_Res2Block, [512, 256, 1]],  # 5
+   [-1, 1, CARAFE, [256]],  # 6
+   [[-1, 3], 1, Concat, [1]],  # 7
+   [-1, 1, Conv, [512, 256, 1]],  # 8
+   [-1, 1, MSDConv, [256, 128]],  # 9
+   [-1, 1, C3_Res2Block, [128, 128, 1]],  # 10
+   [-1, 1, CARAFE, [128]],  # 11
+   [[-1, 2], 1, Concat, [1]],  # 12
+   [-1, 1, Conv, [256, 128, 1]],  # 13
+   [-1, 1, MSDConv, [128, 128]],  # 14
+   [-1, 1, C3_Res2Block, [128, 128, 1]],  # 15
+  ]
+
+# YOLO-HV Head
+head:
+  [[-1, 1, DyHead, [128, nc]],  # 16 - P3/8 detection head
+   [10, 1, DyHead, [128, nc]],  # 17 - P4/16 detection head
+   [5, 1, DyHead, [256, nc]],   # 18 - P5/32 detection head
+   [[16, 17, 18], 1, Detect, [nc, anchors]],  # 19 - Detect
+  ]
+
+# Custom modules definitions
+custom_modules:
+  - NextViTStage: modules.NextVITStage
+  - NCB: modules.NCB
+  - NTB: modules.NTB
+  - MHCA: modules.MHCA 
+  - E_MHSA: modules.E_MHSA
+  - MSDConv: modules.MSDConv
+  - C3_Res2Block: modules.C3_Res2Block
+  - Res2Block: modules.Res2Block
+  - CARAFE: modules.CARAFE
+  - DyHead: modules.DyHead

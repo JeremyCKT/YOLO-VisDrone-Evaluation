@@ -1,0 +1,14 @@
+# VisDrone dataset configuration
+path: ./datasets/VisDrone  # dataset root dir
+train: images/train        # train images (relative to 'path')
+val: images/val           # val images (relative to 'path')
+test: images/test         # test images (optional)
+
+# Classes (10 classes for VisDrone)
+nc: 10  # number of classes
+names: ['pedestrian', 'people', 'bicycle', 'car', 'van', 'truck', 'tricycle', 'awning-tricycle', 'bus', 'motor']
+
+# Download script/URL (optional)
+download: |
+  # Download VisDrone dataset
+  # Instructions for downloading VisDrone-DET2019

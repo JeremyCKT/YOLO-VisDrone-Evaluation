@@ -1,0 +1,7 @@
+# VisDrone 2019 Dataset Configuration
+path: /home/jeremydl2/YOLO-HyperVision/YOLO-HV-VisDrone/datasets/VisDrone
+train: images/train
+val: images/val
+
+nc: 10
+names: ['pedestrian', 'people', 'bicycle', 'car', 'van', 'truck', 'tricycle', 'awning-tricycle', 'bus', 'motor']
